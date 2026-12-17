@@ -15,6 +15,7 @@ const ALLOWED_HOSTS = new Set([
   'docs.github.com',
   'dailymed.nlm.nih.gov',
   'pepcalc.github.io',
+  'play.google.com',
 ])
 /** Paths served by the app repository, not this one. */
 const APP_PATHS = /^(\/app\/|app\/)/
