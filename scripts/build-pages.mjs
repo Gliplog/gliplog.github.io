@@ -174,8 +174,11 @@ ${points.map((p) => `<li>${p}</li>`).join('\n')}
 
 function medicinePage(m) {
   const path = `/dosing/${m.slug}.html`
-  const title = `${m.fullName} dose schedule: titration chart from the label · Gliplog`
-  const description = `${m.fullName} (${m.generic}) dosing from the US label: the starting dose, each step up, the ongoing dose, and what to do about a missed dose.`
+  const prov = !!m.label.provisional
+  const title = `${m.fullName} dose schedule: titration chart ${prov ? 'from trial data' : 'from the label'} · Gliplog`
+  const description = prov
+    ? `${m.fullName} (${m.generic}) dosing from the approval release and the REDEFINE 1 trial: the starting dose, each step up and the approved dose.`
+    : `${m.fullName} (${m.generic}) dosing from the US label: the starting dose, each step up, the ongoing dose, and what to do about a missed dose.`
   const per = m.form.startsWith('Weekly') ? 'Weekly dose' : 'Daily dose'
   const rows = m.rungs
     .map(
@@ -198,7 +201,7 @@ function medicinePage(m) {
 </nav>
 <p class="eyebrow">${esc(m.generic)} · ${esc(m.form.toLowerCase())}</p>
 <h1>${esc(m.fullName)} dose schedule</h1>
-<p class="small muted">US label revised ${m.label.revised} · Checked ${CHECKED}</p>
+<p class="small muted">${prov ? `US label not yet on DailyMed · Checked ${CHECKED}` : `US label revised ${m.label.revised} · Checked ${CHECKED}`}</p>
 <div class="card quick stack">
 <p class="eyebrow">Quick answer</p>
 <p>${esc(m.quick)}</p>
@@ -220,7 +223,7 @@ ${legend([m])}
 </div>
 <div class="table-scroll">
 <table>
-<thead><tr><th scope="col">When</th><th scope="col">${per}</th><th scope="col">From the label</th></tr></thead>
+<thead><tr><th scope="col">When</th><th scope="col">${per}</th><th scope="col">${prov ? 'Source' : 'From the label'}</th></tr></thead>
 <tbody>
 ${rows}
 </tbody>
@@ -262,7 +265,7 @@ ${m.faq.map((f) => `<details>\n<summary>${esc(f.q)}</summary>\n<p>${esc(f.a)}</p
 ${related.map((r) => `<li><a href="/dosing/${r.slug}.html">${esc(r.fullName)} dose schedule</a></li>`).join('\n')}
 <li><a href="/dosing/">All dosing schedules</a></li>
 </ul>
-<p class="small muted spaced">Source: <a href="${m.label.url}" rel="noopener noreferrer">${esc(m.label.title)}</a> US prescribing information, section 2 (revised ${m.label.revised}). Not medical advice; Gliplog never recommends a dose. Ask your prescriber or pharmacist.</p>
+<p class="small muted spaced">${prov ? `Source: ${esc(m.label.title)}. The US label is not on DailyMed yet.` : `Source: <a href="${m.label.url}" rel="noopener noreferrer">${esc(m.label.title)}</a> US prescribing information, section 2 (revised ${m.label.revised}).`} Not medical advice; Gliplog never recommends a dose. Ask your prescriber or pharmacist.</p>
 </div>
 </section>`
   return page({ title, description, path, type: 'article', body })
@@ -311,10 +314,11 @@ ${legend(meds)}
 </tr>`,
   ).join('\n')
 
-  const sources = [...new Map(MEDICINES.map((m) => [m.label.url, m.label])).values()]
-    .map(
-      (l) =>
-        `<li><a href="${l.url}" rel="noopener noreferrer">${esc(l.title)}</a>, revised ${l.revised}</li>`,
+  const sources = [...new Map(MEDICINES.map((m) => [m.label.title, m.label])).values()]
+    .map((l) =>
+      l.provisional
+        ? `<li>${esc(l.title)}. The US label is not on DailyMed yet.</li>`
+        : `<li><a href="${l.url}" rel="noopener noreferrer">${esc(l.title)}</a>, revised ${l.revised}</li>`,
     )
     .join('\n')
 
@@ -358,7 +362,7 @@ ${groups}
 <div class="wrap">
 <div class="section-head stack">
 <h2>Missed doses</h2>
-<p class="muted">From each label.</p>
+<p class="muted">From each label. Glemway has none yet.</p>
 </div>
 <div class="table-scroll">
 <table>
@@ -405,7 +409,7 @@ ${sources}
   return page({
     title: 'GLP-1 dosing schedules: semaglutide, tirzepatide and more · Gliplog',
     description:
-      'Starting doses, step-ups and missed-dose rules for Wegovy, Ozempic, Rybelsus, Zepbound, Mounjaro, Saxenda and Foundayo, as printed in each US prescribing label.',
+      'Starting doses, step-ups and missed-dose rules for Wegovy, Glemway, Ozempic, Rybelsus, Zepbound, Mounjaro, Saxenda and Foundayo, as printed in each US prescribing label.',
     path: '/dosing/',
     body,
   })

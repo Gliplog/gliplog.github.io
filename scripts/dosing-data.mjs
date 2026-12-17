@@ -46,6 +46,14 @@ const LABELS = {
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143',
     revised: '6/2026',
   },
+  // Provisional: the Glemway label is not on DailyMed yet. Replace with the label (title, url,
+  // revised), delete `provisional`, and recheck every Glemway figure against section 2.
+  glemway: {
+    title: 'Novo Nordisk approval release (17 December 2026) and the REDEFINE 1 trial',
+    url: null,
+    revised: null,
+    provisional: true,
+  },
   foundayo: {
     title: 'FOUNDAYO (orforglipron) tablets',
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ac446c5-feba-474f-a103-23facb9b5c62',
@@ -69,6 +77,11 @@ export const GROUPS = [
     id: 'semaglutide-injections',
     title: 'Semaglutide injections',
     medicines: ['wegovy', 'ozempic'],
+  },
+  {
+    id: 'semaglutide-cagrilintide',
+    title: 'Semaglutide and cagrilintide',
+    medicines: ['glemway'],
   },
   {
     id: 'semaglutide-tablets',
@@ -671,5 +684,67 @@ export const MEDICINES = [
     ],
     app: { catalog: true, levels: true },
     related: ['wegovy-tablets', 'zepbound', 'saxenda'],
+  },
+  {
+    slug: 'glemway',
+    name: 'Glemway',
+    fullName: 'Glemway (CagriSema)',
+    generic: 'semaglutide and cagrilintide',
+    owner: NOVO,
+    form: 'Weekly injection',
+    unit: 'week',
+    approvedFor:
+      'For weight reduction in adults with obesity, or overweight with a related condition.',
+    label: LABELS.glemway,
+    glance: {
+      often: 'Weekly',
+      start: '0.25 mg/0.25 mg',
+      steps: 'Every 4 weeks (trial)',
+      ongoing: '2.4 mg/2.4 mg',
+      highest: '2.4 mg/2.4 mg',
+    },
+    quick:
+      'Glemway (semaglutide and cagrilintide) is injected once a week. One pen gives both medicines in equal mg. Novo Nordisk names 0.25 mg/0.25 mg, 0.5 mg/0.5 mg and 2.4 mg/2.4 mg. In the REDEFINE 1 trial the dose stepped up every 4 weeks, reaching 2.4 mg/2.4 mg at week 17. The label is not on DailyMed yet.',
+    rungs: [
+      { dose: 0.25, when: 'Weeks 1 to 4', kind: 'start', note: 'Starting dose, 0.25 mg/0.25 mg' },
+      { dose: 0.5, when: 'Weeks 5 to 8', kind: 'step', note: 'Step up, 0.5 mg/0.5 mg' },
+      { dose: 1, when: 'Weeks 9 to 12', kind: 'step', note: 'Step up in REDEFINE 1, 1 mg/1 mg' },
+      {
+        dose: 1.7,
+        when: 'Weeks 13 to 16',
+        kind: 'step',
+        note: 'Step up in REDEFINE 1, 1.7 mg/1.7 mg',
+      },
+      { dose: 2.4, when: 'Week 17 on', kind: 'keep', note: 'The approved dose, 2.4 mg/2.4 mg' },
+    ],
+    maintenance:
+      'The approved dose is 2.4 mg/2.4 mg once a week. Doses are mg of each medicine, so 2.4 means 2.4 mg of semaglutide and 2.4 mg of cagrilintide.',
+    goodToKnow: [
+      'Inject once a week, on the same day each week.',
+      'The pen has two chambers and gives both medicines in one injection.',
+      'Doses between 0.5 mg/0.5 mg and 2.4 mg/2.4 mg come from the REDEFINE 1 trial. Check them against your label.',
+    ],
+    missed: 'The missed-dose rule is not published yet. Ask your prescriber or pharmacist.',
+    changeDay: null,
+    faq: [
+      {
+        q: 'What is the starting dose of Glemway?',
+        a: 'Novo Nordisk names 0.25 mg/0.25 mg and 0.5 mg/0.5 mg as the first two doses. In REDEFINE 1 each step lasted 4 weeks.',
+      },
+      {
+        q: 'How long does it take to reach 2.4 mg/2.4 mg?',
+        a: 'In REDEFINE 1, 16 weeks: the full dose started at week 17. Your label sets your schedule.',
+      },
+      {
+        q: 'Is Glemway the same as CagriSema?',
+        a: 'Yes. CagriSema was its name in trials. It combines cagrilintide, an amylin analog, with semaglutide.',
+      },
+      {
+        q: 'Why is there no label link?',
+        a: 'The label is not on DailyMed yet. This page uses the approval release and the REDEFINE 1 trial. It will move to the label when one is posted.',
+      },
+    ],
+    app: { catalog: true, levels: true },
+    related: ['wegovy', 'zepbound', 'ozempic'],
   },
 ]
