@@ -26,7 +26,7 @@ const CSP =
   "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'"
 
 const TRADEMARKS =
-  'Ozempic, Wegovy, Rybelsus, and Saxenda are trademarks of Novo Nordisk A/S. Mounjaro, Zepbound, and Foundayo are trademarks of Eli Lilly and Company. Gliplog is not affiliated with Novo Nordisk or Eli Lilly.'
+  'Ozempic, Wegovy, Rybelsus, Glemway, and Saxenda are trademarks of Novo Nordisk A/S. Mounjaro, Zepbound, and Foundayo are trademarks of Eli Lilly and Company. Gliplog is not affiliated with Novo Nordisk or Eli Lilly.'
 
 /** The shared head: CSP, description, canonical, and Open Graph and Twitter card tags. */
 function head({ title, description, path, type = 'website' }) {
