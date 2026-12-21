@@ -362,7 +362,7 @@ ${groups}
 <div class="wrap">
 <div class="section-head stack">
 <h2>Missed doses</h2>
-<p class="muted">From each label. Glemway has none yet.</p>
+<p class="muted">From each US label.</p>
 </div>
 <div class="table-scroll">
 <table>
@@ -398,7 +398,7 @@ ${missed}
 <div class="wrap">
 <div class="section-head stack">
 <h2>Sources</h2>
-<p class="muted">From section 2 of each US prescribing label on DailyMed. If a label changes, the label is right.</p>
+<p class="muted">From section 2 of each US prescribing label. If a label changes, the label is right.</p>
 </div>
 <ul class="sources">
 ${sources}

@@ -3,7 +3,7 @@
 // DailyMed, checked against the label's own text on CHECKED. Change a figure only from the
 // label, then run `npm run build` to regenerate the pages.
 
-export const CHECKED = '31 October 2026'
+export const CHECKED = '21 December 2026'
 
 /**
  * A rung is one dose on the schedule. `kind`: `start` is the label's starting dose, `step` a
@@ -46,13 +46,10 @@ const LABELS = {
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143',
     revised: '6/2026',
   },
-  // Provisional: the Glemway label is not on DailyMed yet. Replace with the label (title, url,
-  // revised), delete `provisional`, and recheck every Glemway figure against section 2.
   glemway: {
-    title: 'Novo Nordisk approval release (17 December 2026) and the REDEFINE 1 trial',
-    url: null,
-    revised: null,
-    provisional: true,
+    title: 'GLEMWAY (semaglutide and cagrilintide) injection',
+    url: 'https://www.novo-pi.com/glemway.pdf',
+    revised: '12/2026',
   },
   foundayo: {
     title: 'FOUNDAYO (orforglipron) tablets',
@@ -699,49 +696,55 @@ export const MEDICINES = [
     glance: {
       often: 'Weekly',
       start: '0.25 mg/0.25 mg',
-      steps: 'Every 4 weeks (trial)',
-      ongoing: '2.4 mg/2.4 mg',
+      steps: 'Every 4 weeks',
+      ongoing: '2.4/2.4 or 1.7/1.7 mg',
       highest: '2.4 mg/2.4 mg',
     },
     quick:
-      'Glemway (semaglutide and cagrilintide) is injected once a week. One pen gives both medicines in equal mg. Novo Nordisk names 0.25 mg/0.25 mg, 0.5 mg/0.5 mg and 2.4 mg/2.4 mg. In the REDEFINE 1 trial the dose stepped up every 4 weeks, reaching 2.4 mg/2.4 mg at week 17. The label is not on DailyMed yet.',
+      'Glemway (semaglutide and cagrilintide) is injected once a week. One pen gives both medicines in equal mg. The label starts at 0.25 mg/0.25 mg for 4 weeks, then steps up every 4 weeks: 0.5 mg/0.5 mg, 1 mg/1 mg, 1.7 mg/1.7 mg, and 2.4 mg/2.4 mg from week 17. The label’s ongoing dose is 2.4 mg/2.4 mg, or 1.7 mg/1.7 mg.',
     rungs: [
       { dose: 0.25, when: 'Weeks 1 to 4', kind: 'start', note: 'Starting dose, 0.25 mg/0.25 mg' },
       { dose: 0.5, when: 'Weeks 5 to 8', kind: 'step', note: 'Step up, 0.5 mg/0.5 mg' },
-      { dose: 1, when: 'Weeks 9 to 12', kind: 'step', note: 'Step up in REDEFINE 1, 1 mg/1 mg' },
+      { dose: 1, when: 'Weeks 9 to 12', kind: 'step', note: 'Step up, 1 mg/1 mg' },
       {
         dose: 1.7,
         when: 'Weeks 13 to 16',
-        kind: 'step',
-        note: 'Step up in REDEFINE 1, 1.7 mg/1.7 mg',
+        kind: 'keep',
+        note: 'Step up; also an ongoing dose, 1.7 mg/1.7 mg',
       },
-      { dose: 2.4, when: 'Week 17 on', kind: 'keep', note: 'The approved dose, 2.4 mg/2.4 mg' },
+      {
+        dose: 2.4,
+        when: 'Week 17 on',
+        kind: 'keep',
+        note: 'The label’s recommended ongoing dose, 2.4 mg/2.4 mg',
+      },
     ],
     maintenance:
-      'The approved dose is 2.4 mg/2.4 mg once a week. Doses are mg of each medicine, so 2.4 means 2.4 mg of semaglutide and 2.4 mg of cagrilintide.',
+      'From week 17 the label’s ongoing dose is 2.4 mg/2.4 mg or 1.7 mg/1.7 mg once a week, based on tolerability and treatment response. 2.4 mg/2.4 mg is the most. Doses are mg of each medicine, so 2.4 means 2.4 mg of semaglutide and 2.4 mg of cagrilintide.',
     goodToKnow: [
-      'Inject once a week, on the same day each week.',
-      'The pen has two chambers and gives both medicines in one injection.',
-      'Doses between 0.5 mg/0.5 mg and 2.4 mg/2.4 mg come from the REDEFINE 1 trial. Check them against your label.',
+      'Inject once a week on the same day, at any time of day, with or without meals.',
+      'Each single-dose pen has two chambers and delivers both medicines in one 0.75 mL injection.',
+      'If a step isn’t tolerated, the label suggests considering a lower dose and delaying the next step.',
     ],
-    missed: 'The missed-dose rule is not published yet. Ask your prescriber or pharmacist.',
-    changeDay: null,
+    missed:
+      "If the next dose is more than 2 days (48 hours) away, take it as soon as possible. If it's less than 2 days away, skip it and take the next one on the usual day. After 2 or more missed doses in a row, the label suggests considering restarting at a lower dose.",
+    changeDay: 'Can change, as long as doses are at least 3 days (72 hours) apart.',
     faq: [
       {
         q: 'What is the starting dose of Glemway?',
-        a: 'Novo Nordisk names 0.25 mg/0.25 mg and 0.5 mg/0.5 mg as the first two doses. In REDEFINE 1 each step lasted 4 weeks.',
+        a: 'The label starts Glemway at 0.25 mg/0.25 mg once a week for 4 weeks, then steps up every 4 weeks to 0.5 mg/0.5 mg, 1 mg/1 mg and 1.7 mg/1.7 mg, reaching 2.4 mg/2.4 mg at week 17.',
       },
       {
         q: 'How long does it take to reach 2.4 mg/2.4 mg?',
-        a: 'In REDEFINE 1, 16 weeks: the full dose started at week 17. Your label sets your schedule.',
+        a: 'On the label’s schedule, 16 weeks: 2.4 mg/2.4 mg starts at week 17. A prescriber may delay a step or keep 1.7 mg/1.7 mg as the ongoing dose based on tolerability and response.',
       },
       {
         q: 'Is Glemway the same as CagriSema?',
-        a: 'Yes. CagriSema was its name in trials. It combines cagrilintide, an amylin analog, with semaglutide.',
+        a: 'Yes. CagriSema was its name in trials. It combines semaglutide, a GLP-1 receptor agonist, with cagrilintide, an amylin analog.',
       },
       {
-        q: 'Why is there no label link?',
-        a: 'The label is not on DailyMed yet. This page uses the approval release and the REDEFINE 1 trial. It will move to the label when one is posted.',
+        q: 'What if I miss a Glemway dose?',
+        a: 'The label says to take it as soon as possible if the next dose is more than 2 days (48 hours) away, and otherwise to skip it. After 2 or more missed doses in a row, it suggests considering restarting at a lower dose.',
       },
     ],
     app: { catalog: true, levels: true },

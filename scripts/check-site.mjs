@@ -14,6 +14,7 @@ const ALLOWED_HOSTS = new Set([
   'github.com',
   'docs.github.com',
   'dailymed.nlm.nih.gov',
+  'www.novo-pi.com',
   'pepcalc.github.io',
   'play.google.com',
 ])
